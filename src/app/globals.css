@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Import design tokens - Change to partnerA.css or partnerB.css */
+@import "../tokens/partnerA.css";
+
+@theme {
+  /* Map partner-specific tokens to Tailwind theme */
+  /* These automatically update when you switch the import above */
+  --color-primary: var(--color-primary-partner-a);
+  --color-primary-foreground: var(--color-primary-foreground-partner-a);
+  --color-secondary: var(--color-secondary-partner-a);
+  --color-secondary-foreground: var(--color-secondary-foreground-partner-a);
+  --color-accent: var(--color-accent-partner-a);
+  --color-accent-foreground: var(--color-accent-foreground-partner-a);
+  --color-border: var(--color-border-partner-a);
+  --color-input: var(--color-input-partner-a);
+  --color-ring: var(--color-ring-partner-a);
+
+  /* Base colors */
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--color-foreground);
+  background: var(--color-background);
+  font-family: Arial, Helvetica, sans-serif;
+}
