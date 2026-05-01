@@ -13,7 +13,7 @@ A working prototype demonstrating a **design token sync workflow** using free, o
 ## 🏗️ Project Structure
 
 ```
-flexon-prototype/
+design-to-ui-prototype/
 ├── src/
 │   ├── app/
 │   │   ├── globals.css          # Global styles with Tailwind v4 @theme
@@ -74,6 +74,7 @@ npm run theme:partnerB
 ```
 
 **These commands automatically:**
+
 - ✅ Update the active partner in `src/config/theme.ts`
 - ✅ Update CSS imports in `src/app/globals.css` to load the correct theme
 - ✅ Update all CSS variable references
@@ -89,7 +90,7 @@ If you prefer manual control:
 1. Open `src/config/theme.ts`
 2. Change line 2:
    ```typescript
-   export const ACTIVE_PARTNER = 'PartnerB'; // Change to 'PartnerA' or 'PartnerB'
+   export const ACTIVE_PARTNER = "PartnerB"; // Change to 'PartnerA' or 'PartnerB'
    ```
 3. Open `src/app/globals.css`
 4. Change line 4:
@@ -98,7 +99,9 @@ If you prefer manual control:
    ```
 5. Update the CSS variable suffixes in the `@theme` block (lines 9-17) to match:
    ```css
-   --color-primary: var(--color-primary-partner-b); /* Change -partner-b to -partner-a */
+   --color-primary: var(
+     --color-primary-partner-b
+   ); /* Change -partner-b to -partner-a */
    ```
 6. Run:
    ```bash
@@ -131,23 +134,23 @@ To simulate receiving updated design tokens from Figma:
 
 ### Partner A (Blue Theme)
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| Primary | `#2563eb` | Main brand color, primary buttons |
-| Secondary | `#64748b` | Secondary actions |
-| Accent | `#f1f5f9` | Backgrounds, subtle highlights |
-| Border | `#e2e8f0` | Component borders |
-| Ring | `#2563eb` | Focus rings |
+| Token     | Value     | Usage                             |
+| --------- | --------- | --------------------------------- |
+| Primary   | `#2563eb` | Main brand color, primary buttons |
+| Secondary | `#64748b` | Secondary actions                 |
+| Accent    | `#f1f5f9` | Backgrounds, subtle highlights    |
+| Border    | `#e2e8f0` | Component borders                 |
+| Ring      | `#2563eb` | Focus rings                       |
 
 ### Partner B (Green Theme)
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| Primary | `#16a34a` | Main brand color, primary buttons |
-| Secondary | `#737373` | Secondary actions |
-| Accent | `#f5f5f5` | Backgrounds, subtle highlights |
-| Border | `#e5e5e5` | Component borders |
-| Ring | `#16a34a` | Focus rings |
+| Token     | Value     | Usage                             |
+| --------- | --------- | --------------------------------- |
+| Primary   | `#16a34a` | Main brand color, primary buttons |
+| Secondary | `#737373` | Secondary actions                 |
+| Accent    | `#f5f5f5` | Backgrounds, subtle highlights    |
+| Border    | `#e5e5e5` | Component borders                 |
+| Ring      | `#16a34a` | Focus rings                       |
 
 ## 🛠️ How It Works
 
@@ -169,10 +172,12 @@ Tokens are defined in `src/tokens/tokens.json` in a format compatible with Token
 ### 2. Token Transformation (Style Dictionary)
 
 The `style-dictionary.config.js` transforms tokens into:
+
 - CSS custom properties (`partnerA.css`, `partnerB.css`)
 - JavaScript exports (`tokens.js`)
 
 Run transformation with:
+
 ```bash
 npm run sync:tokens
 ```
@@ -208,15 +213,15 @@ shadcn components use these Tailwind utilities automatically:
 
 ## 📦 Available Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run dev:clean` | Clear cache and start fresh dev server |
-| `npm run build` | Build for production |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm run sync:tokens` | Rebuild tokens from JSON source (after Figma changes) |
-| `npm run theme:partnerA` | Switch to Partner A theme (Blue) and restart dev server |
+| Command                  | Description                                              |
+| ------------------------ | -------------------------------------------------------- |
+| `npm run dev`            | Start development server                                 |
+| `npm run dev:clean`      | Clear cache and start fresh dev server                   |
+| `npm run build`          | Build for production                                     |
+| `npm run start`          | Start production server                                  |
+| `npm run lint`           | Run ESLint                                               |
+| `npm run sync:tokens`    | Rebuild tokens from JSON source (after Figma changes)    |
+| `npm run theme:partnerA` | Switch to Partner A theme (Blue) and restart dev server  |
 | `npm run theme:partnerB` | Switch to Partner B theme (Green) and restart dev server |
 
 ## 🔄 Simulating a Figma Workflow

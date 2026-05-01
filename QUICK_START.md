@@ -3,7 +3,7 @@
 ## Run the Prototype
 
 ```bash
-cd flexon-prototype
+cd design-to-ui-prototype
 npm install
 npm run dev
 ```
@@ -17,7 +17,7 @@ Visit **http://localhost:3000** to see the prototype in action.
 1. Open `tailwind.config.ts` (line 5)
 2. Change:
    ```typescript
-   const ACTIVE_PARTNER = 'PartnerB';  // ← Change from 'PartnerA'
+   const ACTIVE_PARTNER = "PartnerB"; // ← Change from 'PartnerA'
    ```
 3. Restart dev server (`Ctrl+C`, then `npm run dev`)
 4. See all components change from **blue** to **green**
@@ -44,13 +44,13 @@ Visit **http://localhost:3000** to see the prototype in action.
 
 ## Key Files to Explore
 
-| File | Purpose |
-|------|---------|
-| `src/tokens/tokens.json` | **Source of truth** - all design tokens |
-| `tailwind.config.ts` | Connects tokens to Tailwind (line 5 = partner switch) |
-| `src/components/ui/button.tsx` | shadcn button using the tokens |
-| `src/app/page.tsx` | Demo page showcasing all components |
-| `style-dictionary.config.js` | Token transformation rules |
+| File                           | Purpose                                               |
+| ------------------------------ | ----------------------------------------------------- |
+| `src/tokens/tokens.json`       | **Source of truth** - all design tokens               |
+| `tailwind.config.ts`           | Connects tokens to Tailwind (line 5 = partner switch) |
+| `src/components/ui/button.tsx` | shadcn button using the tokens                        |
+| `src/app/page.tsx`             | Demo page showcasing all components                   |
+| `style-dictionary.config.js`   | Token transformation rules                            |
 
 ## Workflow Summary
 

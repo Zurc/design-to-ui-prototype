@@ -1,5 +1,5 @@
 // Toggle between 'PartnerA' (blue) and 'PartnerB' (green)
-export const ACTIVE_PARTNER = 'PartnerA' as const;
+export const ACTIVE_PARTNER = 'PartnerB' as const;
 
 export const PARTNER_INFO = {
   PartnerA: {
